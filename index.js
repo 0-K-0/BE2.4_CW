@@ -5,10 +5,10 @@ const { error } = require("console");
 const jsonData = fs.readFileSync("movies.json", "utf-8");
 const movies_Data = JSON.parse(jsonData);
 
+initializeDatabase();
+
 //find a movie by id and delete from the db
 async function deleteMovie(movieId) {
-  await initializeDatabase();
-
   try {
     const deleteMovie = await Movie.findByIdAndDelete(movieId);
     console.log("Result:", deleteMovie);
